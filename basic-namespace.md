@@ -43,6 +43,33 @@ which is why `f3()` above leads to an error.
 The syntax looks like the syntax for a [Class](basic-class), because classes are namespaces.
 **A namespace is a scope**, thus `f1()` can be invoked inside `f3()`.
 
+Namespaces can also be declare discontiguously, for example we can write
+```cpp
+namespace Name{
+  void f1();
+  void f2();
+}
+namespace Name{
+  void f3();
+}
+```
+and `f3()` will be added to the namespace. You can even declare the same item twice like so:
+```cpp
+namespace Name{
+  void f1();
+  void f2();
+  void f3();
+}
+namespace Name{
+  void f3();
+}
+```
+which is useful when you want to expose the namespace to different parties. For example, you can
+expose one namespace as the interface to the module users, and then to the implementers you can expose another namespace
+that contains more items (e.g. helper functions). These two namespaces will coexist, and thus you have the benefit
+of hiding unnecessary complexity from the users:
+the namespace intended for the implementers can undergo much more changes without confusing the users. 
+
 ### Using Declaration and Directive
 
 If `Name::f1()` is called multiple times, then it can be introduced into the scope with
@@ -51,8 +78,10 @@ the **using** declaration:
 using Name::f1;
 ```
 and from then on, it can be invoked inside this scope by just using `f1()`. You can make ALL
-names from a namespace available using the command
+names from a namespace available using the directive
 ```cpp
 using namespace Name;
 ```
-which is what most beginner's tutorial tells you to write with `using namespace std`.
+which is often seen in C++ tutorials, with the `using namespace std` directive.
+It is generally not recommended to use this directive since you are reintroducing possibility
+of a name clash.
