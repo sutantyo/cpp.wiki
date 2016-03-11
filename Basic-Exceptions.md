@@ -16,6 +16,9 @@ you may not have control on how to handle the error after a call is
 made. The only method to communicate the error
 to the caller is by using some sort of return value,
 i.e. *error reporting*.
+
+### Simple example
+
 In C++, error reporting is done by the use of *exceptions*.
 For example, without using any advanced constructs, we can write:
 
@@ -54,6 +57,7 @@ catch (Range_error){
   std::cerr << "Caught an error" << std::endl;
 }
 ```
+The catch block is what we call an *exception handler*.
 The name of the object being thrown is optional, but when given a name, you can use it
 to access the object properties, e.g
 ```cpp
@@ -61,3 +65,23 @@ catch (Range_error x){
   std::cerr << "caught error value " << x.i << std::endl;
 }
 ```
+
+### Key points
+
+* If an exception is thrown and no try-block catches it, the program terminates.
+  It does not matter if the try-block catches other kind of thrown exceptions,
+  as soon as one is not caught, the program terminates.
+* Exception handlers can be nested.
+* Exceptions are always thrown to the caller of the try-block, so for example the
+  following code will not cause an infinite loop.
+  ```cpp
+    try{
+      ...
+    }
+    catch(Range_error){
+      throw Range_error;
+    }
+  ```
+* The exception handler is evaluated only when an exception is thrown, so in terms
+  of efficiency, as long as no exceptions are thrown, the cost of checking is
+  negligible (about 3%) compared to a code with NO error checking whatsoever.
