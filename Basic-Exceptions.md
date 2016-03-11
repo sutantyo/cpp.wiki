@@ -74,6 +74,7 @@ catch (Range_error x){
 * Exception handlers can be nested.
 * Exceptions are always thrown to the caller of the try-block, so for example the
   following code will not cause an infinite loop.
+
   ```cpp
     try{
       ...
@@ -82,6 +83,7 @@ catch (Range_error x){
       throw Range_error;
     }
   ```
+
 * The exception handler is evaluated only when an exception is thrown, so in terms
   of efficiency, as long as no exceptions are thrown, the cost of checking is
   negligible (about 3%) compared to a code with NO error checking whatsoever.
